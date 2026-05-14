@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.py[cod]
+
+# Local model weights are downloaded/generated artifacts.
+*.pt
+
+# Local environment files
+.env
