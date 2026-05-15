@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VisionMate AI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="VisionMate navigation">
+        <div class="brand">
+          <div class="brand-mark">VM</div>
+          <div>
+            <h1>VisionMate AI</h1>
+            <p>Assistive vision console</p>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary">
+          <button class="nav-item active" type="button">Live Assist</button>
+          <button class="nav-item" type="button">Detection Log</button>
+          <button class="nav-item" type="button">Voice Settings</button>
+          <button class="nav-item" type="button">Safety Zones</button>
+        </nav>
+
+        <section class="system-card" aria-label="System status">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Backend Ready</strong>
+            <p>YOLOv8 webcam pipeline</p>
+          </div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Real-time guidance</p>
+            <h2>Live Assist</h2>
+          </div>
+          <div class="actions">
+            <button class="icon-button" id="pauseButton" type="button" aria-label="Pause detection" title="Pause detection">
+              <span id="pauseIcon">II</span>
+            </button>
+            <button class="icon-button" id="voiceButton" type="button" aria-label="Toggle voice" title="Toggle voice">
+              <span id="voiceIcon">VOL</span>
+            </button>
+            <button class="icon-button" id="commandButton" type="button" aria-label="Start voice commands" title="Start voice commands">
+              <span id="commandIcon">MIC</span>
+            </button>
+            <button class="primary-button" id="cameraButton" type="button">Connect Camera</button>
+          </div>
+        </header>
+
+        <section class="content-grid">
+          <section class="vision-panel" aria-label="Camera preview">
+            <div class="camera-frame">
+              <video id="cameraVideo" autoplay muted playsinline></video>
+              <div class="camera-empty" id="cameraEmpty">
+                <strong>Camera is off</strong>
+                <span>Press Connect Camera and allow browser camera permission.</span>
+              </div>
+              <div class="zone zone-left">LEFT</div>
+              <div class="zone zone-center">CENTER</div>
+              <div class="zone zone-right">RIGHT</div>
+
+              <div class="scan-grid"></div>
+              <div class="detection-box person-box">
+                <span>#12 person 91%</span>
+              </div>
+              <div class="detection-box chair-box warning">
+                <span>#07 chair 82%</span>
+              </div>
+              <div class="detection-box bottle-box">
+                <span>#21 bottle 76%</span>
+              </div>
+
+              <div class="camera-footer">
+                <span id="cameraStatus">Camera off</span>
+                <span id="confidenceLabel">Confidence 0.45</span>
+                <span id="voiceLabel">Voice active</span>
+              </div>
+            </div>
+          </section>
+
+          <aside class="insights-panel" aria-label="Guidance insights">
+            <section class="alert-card">
+              <p class="eyebrow">Current warning</p>
+              <h3 id="alertText">Warning, chair very close in front of you</h3>
+              <p>Highest-priority messages are announced first and repeated only after cooldown.</p>
+            </section>
+
+            <section class="metrics-grid">
+              <article>
+                <strong id="objectCount">3</strong>
+                <span>Objects</span>
+              </article>
+              <article>
+                <strong id="voiceState">On</strong>
+                <span>Voice</span>
+              </article>
+              <article>
+                <strong id="modeState">Idle</strong>
+                <span>Mode</span>
+              </article>
+              <article>
+                <strong id="commandState">Off</strong>
+                <span>Commands</span>
+              </article>
+            </section>
+
+            <section class="objects-card">
+              <div class="section-heading">
+                <h3>Top Detections</h3>
+                <span>Priority order</span>
+              </div>
+              <ul class="object-list" id="objectList"></ul>
+            </section>
+          </aside>
+        </section>
+
+        <section class="control-strip" aria-label="Detection controls">
+          <label>
+            <span>Confidence</span>
+            <input id="confidenceSlider" type="range" min="20" max="90" value="45" />
+          </label>
+          <label>
+            <span>Voice cooldown</span>
+            <input type="range" min="1" max="10" value="3" />
+          </label>
+          <label class="toggle-row">
+            <span>Obstacle warnings</span>
+            <input type="checkbox" checked />
+          </label>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
